@@ -54,6 +54,7 @@ html,body{height:100%}
 .acts{display:flex;gap:7px;flex-wrap:wrap;flex-shrink:0}
 .ab{border:1.5px solid #1A1710;background:transparent;border-radius:99px;font-size:.68rem;font-weight:700;padding:8px 15px;font-family:inherit;cursor:pointer;letter-spacing:.03em}
 .ab.on{background:#1A1710;color:#F4F1EA}
+.ab.vo.on{background:#E4574C;border-color:#E4574C;color:#FFF}
 /* 标记 */
 .marks{display:flex;gap:10px;flex-shrink:0}
 .marks button{flex:1;border:2px solid #1A1710;background:transparent;border-radius:12px;font-size:.82rem;font-weight:700;padding:13px;font-family:inherit;cursor:pointer;color:#1A1710}
@@ -89,7 +90,9 @@ html,body{height:100%}
   <span class="logo">speech<b>.</b></span>
   <span class="segname" id="segname">Rock Bottom</span>
   <span class="pageno" id="pageno">01 / 14</span>
+  <button class="navbtn" style="width:40px;height:34px;font-size:.85rem" onclick="vToggle()">🔊</button>
  </div>
+ <div id="vpanel" style="display:none;flex-shrink:0;border-bottom:2px solid #1A1710;padding:10px 18px;background:#ECE7DB"><div style="font-size:.62rem;color:#6E695C;font-family:'Courier New',monospace;margin-bottom:7px">VOICE · 点一个音色自动试听数字读法</div><div id="vsel" style="display:flex;gap:7px;flex-wrap:wrap"></div></div>
  <div class="progress"><div class="fill" id="pf"></div></div>
  <div class="stage" id="stage"></div>
  <div class="nav">
@@ -181,16 +184,61 @@ function toggleCN(i,btn){
  $('pg'+i).classList.toggle('showcn');
  btn.classList.toggle('on');
 }
+/* —— 音色引擎：显式锁定英文语音，数字不再按中文念 —— */
+var VOICES=[],VKEY='sp3_voice',VPICK='';
+try{VPICK=localStorage.getItem(VKEY)||''}catch(e){}
+function loadVoices(){
+ var all=speechSynthesis.getVoices();
+ // 只收英文语音；natural/premium/local 质量优先排序
+ VOICES=all.filter(function(v){return /^en(-|_)?(US|GB|AU)/i.test(v.lang)||v.lang==='en-US'||v.lang==='en-GB'});
+ VOICES.sort(function(a,b){
+  function score(v){
+   var n=v.name.toLowerCase(),s=0;
+   if(/natural|premium|enhanced|siri/i.test(n))s-=40;
+   if(/google (us|uk) english/i.test(n))s-=30;
+   if(/samantha|ava|daniel|karen|moira|serena|allison|zoe/i.test(n))s-=20;
+   if(v.localService)s-=5;
+   if(/^en-us/i.test(v.lang))s-=3;
+   return s;
+  }
+  return score(a)-score(b);
+ });
+ var sel=$('vsel');
+ if(sel){
+  sel.innerHTML=VOICES.slice(0,8).map(function(v){
+   return '<button class="ab vo'+(v.name===VPICK?' on':'')+'" data-v="'+v.name+'" onclick="pickVoice(\''+v.name.replace(/'/g,"\\'")+'\')">'+v.name.replace(/^Microsoft |^Google /,'')+(v.lang?' · '+v.lang.replace('_','-'):'')+'</button>';
+  }).join('')||'<span style="font-size:.66rem;color:#8A8578">设备暂无英文语音</span>';
+ }
+}
+function pickVoice(name){
+ VPICK=name;try{localStorage.setItem(VKEY,name)}catch(e){}
+ loadVoices();toast('音色：'+name.replace(/^Microsoft |^Google /,''));
+ var u=new SpeechSynthesisUtterance('2018, twenty nineteen, three thousand.');
+ speakU(u); // 试听
+}
+function curVoice(){
+ if(VOICES.length===0)loadVoices();
+ if(VPICK){var hit=VOICES.find(function(v){return v.name===VPICK});if(hit)return hit}
+ return VOICES[0]||null;
+}
+function speakU(u){
+ var v=curVoice();
+ if(v){u.voice=v;u.lang=v.lang}else{u.lang='en-US'}
+ speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+if('onvoiceschanged' in speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices}
+loadVoices();setTimeout(loadVoices,600);setTimeout(loadVoices,1600);
+function vToggle(){var v=$("vpanel");v.style.display=v.style.display==="none"?"block":"none";if(v.style.display==="block")loadVoices()}
 function speak(i){
  var u=new SpeechSynthesisUtterance(SEGS[i].en);
- u.lang='en-US';u.rate=0.9;
- speechSynthesis.cancel();speechSynthesis.speak(u);
+ u.rate=0.9;
+ speakU(u);
  toast('▶ '+SEGS[i].t);
 }
 function playSent(i,j,el){
  var ss=sents(SEGS[i].en);
  var u=new SpeechSynthesisUtterance(ss[j]);
- u.lang='en-US';u.rate=0.82;
+ u.rate=0.82;
  var box=$('sl'+i);
  box.querySelectorAll('.sline').forEach(function(x,k){x.className='sline'+(k===j?' cur':(k<j?' done':''))});
  u.onend=function(){
@@ -199,7 +247,7 @@ function playSent(i,j,el){
    if(box.querySelectorAll('.done').length>=ss.length)toast('整段跟读完成 ✓');
   },500);
  };
- speechSynthesis.cancel();speechSynthesis.speak(u);
+ speakU(u);
 }
 function shadow(i,btn){
  $('shd'+i).classList.toggle('on');
