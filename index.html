@@ -3,100 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>speech. Manifest Seven Steps · Recite</title>
+<title>speech. Manifest Seven Steps · Recite V3</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:Georgia,"Times New Roman",-apple-system,"PingFang SC",serif;background:#14100A;color:#F3EBDD;line-height:1.9;-webkit-font-smoothing:antialiased}
-.wrap{max-width:620px;margin:0 auto;padding:0 18px 80px}
-.hero{padding:48px 0 18px;text-align:center;border-bottom:1px solid #3A2F1D}
-.spot{font-size:.6rem;letter-spacing:.4em;color:#8A744E;font-family:Courier New,monospace}
-h1{font-size:2rem;font-weight:800;margin:10px 0 2px;color:#F7EFDF;font-style:italic}
-h1 .g{color:#D9B87A;font-style:normal}
-.sub{font-size:.74rem;color:#A89468}
-.byline{font-size:.6rem;color:#7A6844;font-family:Courier New,monospace;letter-spacing:.16em;margin-top:6px}
-.gold2{width:56px;height:1.5px;background:linear-gradient(90deg,transparent,#D9B87A,transparent);margin:12px auto 0}
-.stats{display:flex;justify-content:center;gap:28px;padding-top:6px}
-.bdit .v{font-size:1.35rem;color:#D9B87A;font-weight:800}
-.bdit .k{font-size:.55rem;color:#8A744E;letter-spacing:.2em;font-family:Courier New,monospace}
-.pbar{width:min(300px,72vw);height:4px;background:#2A2114;border-radius:2px;margin:12px auto 0;overflow:hidden}
-.pfill{height:100%;background:linear-gradient(90deg,#8A744E,#D9B87A);border-radius:2px;transition:.4s;width:0}
-.modebar{display:flex;gap:8px;justify-content:center;padding:16px 0 4px;position:sticky;top:0;background:rgba(20,16,10,.94);backdrop-filter:blur(8px);z-index:50;flex-wrap:wrap}
-.mbtn{border:1.2px solid #3A2F1D;background:#1D1710;border-radius:99px;font-size:.7rem;font-weight:700;padding:7px 14px;color:#A89468;font-family:inherit;cursor:pointer}
-.mbtn.on{background:#D9B87A;border-color:#D9B87A;color:#14100A}
-.hint3{font-size:.58rem;color:#7A6844;text-align:center;padding-bottom:4px;font-family:Courier New,monospace;letter-spacing:.08em}
-.secs{margin-top:14px;display:flex;flex-direction:column;gap:14px}
-.sc{background:#1D1710;border:1.2px solid #3A2F1D;border-radius:14px;overflow:hidden;transition:.25s}
-.sc.lit{border-color:#8A744E}
-.sc.star{border-color:#D9B87A;background:#221B10}
-.sc .sh{display:flex;align-items:center;gap:9px;padding:13px 15px 0}
-.sc .no{font-size:.72rem;font-weight:800;color:#D9B87A;font-family:Courier New,monospace;min-width:24px}
-.sc h3{font-size:.95rem;font-weight:800;color:#F3EBDD;flex:1;font-style:italic}
-.sc .en{font-size:.55rem;color:#7A6844;font-family:Courier New,monospace;letter-spacing:.12em}
-.sc .acts{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;padding:0 15px}
-.ab{border:1px solid #3A2F1D;background:#14100A;border-radius:99px;font-size:.62rem;color:#A89468;padding:5px 12px;font-family:inherit;cursor:pointer}
-.ab.on{background:#8A744E;border-color:#8A744E;color:#FFF}
-.sc .body{padding:10px 15px 14px}
-.sc .enp{font-size:.82rem;color:#EFE6D2;line-height:2;font-style:italic}
-.sc .enp .hide{color:#4A3E28;filter:blur(5px);user-select:none;transition:.3s}
-.sc.reveal .enp .hide{color:#EFE6D2;filter:none}
-.sc .enp .cue{color:#D9B87A;font-weight:700;font-style:normal}
-.sc .initials{display:none;font-family:Courier New,monospace;font-size:.8rem;color:#D9B87A;letter-spacing:.14em;line-height:2.1;padding:6px 0}
-.sc.m2 .initials{display:block}
-.sc .cnp{display:none;font-size:.7rem;color:#8A9484;line-height:1.9;margin-top:8px;border-top:1px dashed #3A2F1D;padding-top:8px}
-#lv.showcn .sc .cnp{display:block}
-.sc .mk{display:flex;gap:8px;padding:0 15px 14px}
-.mk button{flex:1;border:1.2px solid #3A2F1D;background:transparent;border-radius:99px;font-size:.7rem;font-weight:800;padding:9px;font-family:inherit;cursor:pointer;color:#A89468}
-.mk .b1.on{background:#3D5A50;border-color:#3D5A50;color:#FFF}
-.mk .b2.on{background:#D9B87A;border-color:#D9B87A;color:#14100A}
+body{font-family:"Space Grotesk","PingFang SC",-apple-system,sans-serif;background:#F4F1EA;color:#1A1710;line-height:1.85;-webkit-font-smoothing:antialiased;overflow:hidden}
+html,body{height:100%}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:620px;margin:0 auto}
+/* 顶栏 */
+.top{padding:14px 18px 8px;border-bottom:2px solid #1A1710;display:flex;align-items:baseline;gap:12px;flex-shrink:0}
+.logo{font-size:1.05rem;font-weight:700;letter-spacing:-.02em}
+.logo b{color:#E4574C}
+.pageno{font-size:.72rem;font-weight:700;color:#8A8578;font-family:Courier New,monospace;margin-left:auto}
+.segname{font-size:.8rem;font-weight:700}
+/* 进度 */
+.progress{height:3px;background:#DDD8CB;flex-shrink:0}
+.progress .fill{height:100%;background:#E4574C;transition:width .3s}
+/* 页容器 */
+.stage{flex:1;position:relative;overflow:hidden}
+.page{position:absolute;inset:0;overflow-y:auto;padding:20px 20px 16px;display:flex;flex-direction:column;gap:14px;transform:translateX(60px);opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s;touch-action:pan-y}
+.page.cur{transform:translateX(0);opacity:1;pointer-events:auto}
+.page.left{transform:translateX(-60px)}
+/* 页头 */
+.phead{display:flex;align-items:baseline;gap:12px}
+.bignum{font-size:3rem;font-weight:700;letter-spacing:-.05em;color:#1A1710;line-height:1;font-family:Space Grotesk}
+.phead .pmeta{flex:1}
+.phead h2{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+.phead .pen{font-size:.62rem;color:#8A8578;font-family:Courier New,monospace;letter-spacing:.1em}
+.wcount{font-size:.6rem;color:#8A8578;font-family:Courier New,monospace}
+/* 模式条 */
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mb{border:1.5px solid #1A1710;background:transparent;border-radius:99px;font-size:.66rem;font-weight:700;padding:6px 13px;color:#1A1710;font-family:inherit;cursor:pointer;letter-spacing:.04em}
+.mb.on{background:#1A1710;color:#F4F1EA}
+.mb.red{background:#E4574C;border-color:#E4574C;color:#FFF}
+/* 正文 */
+.text{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:1.22rem;line-height:2.05;font-weight:500;letter-spacing:-.01em}
+.text .hide{color:#C9C2B2;filter:blur(6px);user-select:none;transition:.3s}
+.text.reveal .hide{color:#1A1710;filter:none}
+.text .cue{color:#E4574C;font-weight:700}
+.text .init{font-family:Courier New,monospace;font-size:1.05rem;letter-spacing:.18em;color:#1A1710;line-height:2.3}
+.init .sep{color:#E4574C;font-weight:400}
+/* 中文对照 */
+.cnbox{display:none;border-top:1.5px dashed #C9C2B2;padding-top:10px;font-size:.8rem;color:#6E695C;line-height:1.9}
+.page.showcn .cnbox{display:block}
+/* 操作行 */
+.acts{display:flex;gap:7px;flex-wrap:wrap;flex-shrink:0}
+.ab{border:1.5px solid #1A1710;background:transparent;border-radius:99px;font-size:.68rem;font-weight:700;padding:8px 15px;font-family:inherit;cursor:pointer;letter-spacing:.03em}
+.ab.on{background:#1A1710;color:#F4F1EA}
+/* 标记 */
+.marks{display:flex;gap:10px;flex-shrink:0}
+.marks button{flex:1;border:2px solid #1A1710;background:transparent;border-radius:12px;font-size:.82rem;font-weight:700;padding:13px;font-family:inherit;cursor:pointer;color:#1A1710}
+.marks .b1.on{background:#1A1710;color:#F4F1EA}
+.marks .b2.on{background:#E4574C;border-color:#E4574C;color:#FFF}
 /* 影子跟读 */
-.shadow{display:none;padding:0 15px 14px}
-.sc.shad .shadow{display:block}
-.shadow .sline{font-size:.7rem;color:#A89468;padding:7px 10px;border-radius:9px;cursor:pointer;transition:.2s;line-height:1.8}
-.shadow .sline.cur{background:#2A2114;color:#F3EBDD}
-.shadow .sline.done{color:#6A5836}
-.shadow .hint{font-size:.56rem;color:#7A6844;margin-top:6px;font-family:Courier New,monospace}
-#egg{display:none;text-align:center;margin-top:30px;padding:30px 20px;background:linear-gradient(135deg,#2A2114,#14100A);border:1.5px solid #D9B87A;border-radius:16px}
-#egg p{font-size:1.05rem;font-weight:800;color:#D9B87A;line-height:2.1;font-style:italic}
-#egg .es{font-size:.6rem;color:#8A744E;font-family:Courier New,monospace;letter-spacing:.24em;margin-top:8px;font-style:normal}
-.foot{text-align:center;padding:26px 0 0;border-top:1px solid #2A2114;margin-top:30px}
-.foot p{font-size:.56rem;color:#7A6844;line-height:2.2;letter-spacing:.06em}
-#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(12px);background:#D9B87A;color:#14100A;font-size:.74rem;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+.shadow{display:none;flex-shrink:0;max-height:200px;overflow-y:auto;border:1.5px solid #C9C2B2;border-radius:12px;padding:8px}
+.shadow.on{display:block}
+.shadow .sline{font-size:.78rem;padding:7px 10px;border-radius:8px;cursor:pointer;line-height:1.8;color:#6E695C}
+.shadow .sline.cur{background:#1A1710;color:#F4F1EA}
+.shadow .sline.done{color:#B8B2A2;text-decoration:line-through}
+/* 底部导航 */
+.nav{flex-shrink:0;display:flex;align-items:center;gap:10px;padding:10px 18px calc(12px + env(safe-area-inset-bottom));border-top:2px solid #1A1710}
+.navbtn{width:54px;height:46px;border:2px solid #1A1710;background:transparent;border-radius:12px;font-size:1.1rem;font-weight:700;cursor:pointer;font-family:inherit;color:#1A1710}
+.navbtn:disabled{opacity:.25}
+.navbtn.next:not(:disabled){background:#E4574C;border-color:#E4574C;color:#FFF}
+.dots{flex:1;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.dot{width:7px;height:7px;border-radius:50%;background:#DDD8CB;cursor:pointer}
+.dot.done{background:#1A1710}
+.dot.cur{background:#E4574C;transform:scale(1.3)}
+/* 彩蛋 */
+#egg{position:fixed;inset:0;background:#E4574C;z-index:90;display:none;align-items:center;justify-content:center;padding:36px;text-align:center}
+#egg.on{display:flex}
+#egg p{font-size:1.5rem;font-weight:700;color:#FFF;line-height:2;letter-spacing:-.01em}
+#egg .es{font-size:.62rem;color:#FFD9D3;font-family:Courier New,monospace;letter-spacing:.3em;margin-top:16px}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(12px);background:#1A1710;color:#F4F1EA;font-size:.74rem;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<div class="wrap">
- <header class="hero">
-  <div class="spot">ROXIE NAFOUSI · MAKE IT HAPPEN CONFERENCE · SHANGHAI</div>
-  <h1>Manifest: <span class="g">Seven Steps</span></h1>
-  <div class="sub">用七个步骤，创造你想要的人生 · 全文背诵室</div>
-  <div class="byline">14 SECTIONS · 3291 WORDS · EN & 中</div>
-  <div class="gold2"></div>
-  <div class="stats">
-   <div class="bdit"><div class="v" id="c1">0</div><div class="k">背过</div></div>
-   <div class="bdit"><div class="v" id="c2">0</div><div class="k">流利</div></div>
-   <div class="bdit"><div class="v">14</div><div class="k">段</div></div>
-  </div>
-  <div class="pbar"><div class="pfill" id="pf"></div></div>
- </header>
- <div class="modebar">
-  <button class="mbtn on" id="m0" onclick="setMode(0)">FULL</button>
-  <button class="mbtn" id="m1" onclick="setMode(1)">FIRST WORDS</button>
-  <button class="mbtn" id="m2" onclick="setMode(2)">INITIALS</button>
-  <button class="mbtn" id="m3" onclick="setMode(3)">HIDDEN</button>
-  <button class="mbtn" id="m4" onclick="toggleCN(this)">中</button>
+<div class="app">
+ <div class="top">
+  <span class="logo">speech<b>.</b></span>
+  <span class="segname" id="segname">Rock Bottom</span>
+  <span class="pageno" id="pageno">01 / 14</span>
  </div>
- <div class="hint3">FULL → FIRST WORDS → INITIALS → HIDDEN · 点模糊处核对 · 影子跟读见段内</div>
- <div class="secs" id="lv"></div>
- <div id="egg"><p>"Someone once told you, you couldn't have it all,<br>and I am here to tell you that you can."</p><div class="es">MANIFEST · ROXIE NAFOUSI · 趁早 PARTY 2026</div></div>
- <div class="foot">
-  <p>Roxie Nafousi · Make It Happen Conference 2026 Shanghai<br>朗读=系统英文语音 · 进度自动保存 · <span style="color:#D9B87A">speech.</span></p>
+ <div class="progress"><div class="fill" id="pf"></div></div>
+ <div class="stage" id="stage"></div>
+ <div class="nav">
+  <button class="navbtn" id="prev" onclick="go(-1)">←</button>
+  <div class="dots" id="dots"></div>
+  <button class="navbtn next" id="next" onclick="go(1)">→</button>
  </div>
 </div>
+<div id="egg"><div><p>"Someone once told you, you couldn't have it all, and I am here to tell you that you can."</p><div class="es">MANIFEST · ROXIE NAFOUSI · 14/14</div></div></div>
 <div id="toast"></div>
 <script src="data.js"></script>
 <script>
@@ -105,107 +107,125 @@ var R={};
 try{R=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function $(i){return document.getElementById(i)}
 function save(){localStorage.setItem(KEY,JSON.stringify(R))}
-function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1500)}
-var MODE=0;
-function setMode(m){
- MODE=m;
- [0,1,2,3].forEach(function(x){$('m'+x).classList.toggle('on',x===m)});
- render();
- toast(['FULL','FIRST WORDS: 每句前 3 词','INITIALS: 每词首字母','HIDDEN: 全凭记忆'][m]);
-}
-function toggleCN(btn){
- $('lv').classList.toggle('showcn');
- btn.classList.toggle('on');
-}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600)}
+var CUR=parseInt(sessionStorage.getItem('sp3_cur')||'0');
+var MODES=['FULL','FIRST WORDS','INITIALS','HIDDEN'];
+var segMode={};
 function sents(p){return p.split(/(?<=[.!?])\s+(?=[A-Z"'])/).filter(x=>x.trim())}
 function fw(s){var w=s.split(/\s+/);return w.slice(0,3).join(' ')+' …'}
-function initials(s){
- return s.replace(/[^A-Za-z' ]/g,'').split(/\s+/).filter(Boolean).map(function(w){return (w[0]||'').toUpperCase()}).join(' ');
-}
-var LV=$('lv');
-var CNSHOW=false;
-function render(){
- LV.innerHTML='';
+function initials(s){return s.replace(/[^A-Za-z' ]/g,'').split(/\s+/).filter(Boolean).map(function(w){return (w[0]||'').toUpperCase()}).join(' ')}
+var stage=$('stage');
+function buildPages(){
+ stage.innerHTML='';
  SEGS.forEach(function(s,i){
-  var st=R[i]||0;
   var d=document.createElement('div');
-  d.className='sc'+(st===1?' lit':'')+(st===2?' star':'');
-  d.id='sc'+i;
-  var body='';
-  if(MODE===0){body='<div class="enp">'+s.en+'</div>';}
-  else if(MODE===1){body='<div class="enp">'+sents(s.en).map(function(x){return '<span class="cue">'+fw(x)+'</span><span class="hide">'+x.slice(fw(x).length-2)+'</span>'}).join(' ')+'</div>';}
-  else if(MODE===2){body='<div class="initials">'+sents(s.en).map(function(x){return initials(x)}).join(' &nbsp;/&nbsp; ')+'</div>';}
-  else{body='<div class="enp"><span class="hide">'+s.en+'</span></div>';}
-  d.innerHTML='<div class="sh"><span class="no">'+String(i+1).padStart(2,'0')+'</span><div style="flex:1"><h3>'+s.t+'</h3><div class="en">'+s.cn+' · '+s.en.split(' ').length+' words</div></div></div>'
-   +'<div class="acts"><button class="ab" onclick="speak('+i+')">▶ 全段朗读</button><button class="ab" onclick="shadow('+i+',this)">🥋 逐句跟读</button><button class="ab" onclick="reveal('+i+',this)">核对原文</button></div>'
-   +'<div class="body">'+body+'<div class="cnp">'+s.cn+'</div></div>'
-   +'<div class="shadow" id="shd'+i+'"><div class="hint">影子跟读：点击句子听 → 跟着说 → 下一句；全段走完=背过一遍</div><div id="sl'+i+'">'+sents(s.en).map(function(x,j){return '<div class="sline" onclick="playSent('+i+','+j+',this)">'+x+'</div>'}).join('')+'</div></div>'
-   +'<div class="mk"><button class="b1'+(st>=1?' on':'')+'" onclick="mark('+i+',1)">✓ 背过</button><button class="b2'+(st===2?' on':'')+'" onclick="mark('+i+',2)">★ 流利</button></div>';
-  LV.appendChild(d);
+  d.className='page'+(i===CUR?' cur':(i<CUR?' left':''));
+  d.id='pg'+i;
+  d.innerHTML='<div class="phead"><span class="bignum">'+String(i+1).padStart(2,'0')+'</span><div class="pmeta"><h2>'+s.t+'</h2><div class="pen">'+s.cn.toUpperCase()+' · '+s.en.split(' ').length+' WORDS</div></div></div>'
+   +'<div class="modes">'+MODES.map(function(m,j){return '<button class="mb'+(j===0?' on':'')+(j===2?' red':'')+'" id="md'+i+'_'+j+'" onclick="setMode('+i+','+j+')">'+m+'</button>'}).join('')+'</div>'
+   +'<div class="text" id="tx'+i+'"></div>'
+   +'<div class="cnbox">'+s.cn+'</div>'
+   +'<div class="acts"><button class="ab" onclick="speak('+i+')">▶ LISTEN</button><button class="ab" onclick="shadow('+i+',this)">🥋 SHADOW</button><button class="ab" id="cn'+i+'" onclick="toggleCN('+i+',this)">中文</button><button class="ab" id="rv'+i+'" onclick="reveal('+i+')">核对</button></div>'
+   +'<div class="shadow" id="shd'+i+'"><div id="sl'+i+'">'+sents(s.en).map(function(x,j){return '<div class="sline" onclick="playSent('+i+','+j+',this)">'+x+'</div>'}).join('')+'</div></div>'
+   +'<div class="marks"><button class="b1" id="b1_'+i+'" onclick="mark('+i+',1)">✓ 背过</button><button class="b2" id="b2_'+i+'" onclick="mark('+i+',2)">★ 流利</button></div>';
+  stage.appendChild(d);
+  paintText(i);
  });
- counts();
+ var dots=$('dots');dots.innerHTML='';
+ SEGS.forEach(function(_,i){
+  var dt=document.createElement('div');dt.className='dot';dt.id='dt'+i;dt.onclick=function(){jump(i)};dots.appendChild(dt);
+ });
+ paintAll();
 }
-LV.addEventListener('click',function(e){
- var sc=e.target.closest('.sc');
- if(!sc)return;
- if(e.target.classList.contains('hide')){
-  sc.classList.add('reveal');
-  toast('原文已显示');
-  return;
- }
-});
-function reveal(i,btn){
- var sc=$('sc'+i);
- sc.classList.toggle('reveal');
- btn.textContent=sc.classList.contains('reveal')?'收起原文':'核对原文';
+function paintText(i){
+ var s=SEGS[i],m=segMode[i]||0,tx=$('tx'+i);
+ var st=R[i]||0;
+ if(m===0){tx.innerHTML=s.en;}
+ else if(m===1){tx.innerHTML=sents(s.en).map(function(x){return '<span class="cue">'+fw(x)+'</span><span class="hide">'+x.slice(fw(x).length-2)+'</span>'}).join(' ');}
+ else if(m===2){tx.innerHTML='<span class="init">'+sents(s.en).map(function(x){return initials(x)}).join(' <span class="sep">/</span> ')+'</span>';}
+ else{tx.innerHTML='<span class="hide">'+s.en+'</span>';}
+ tx.classList.toggle('reveal',!!R['rv'+i]);
+ $('tx'+i).classList.remove('reveal');
+ $('b1_'+i).className='b1'+(st>=1?' on':'');
+ $('b2_'+i).className='b2'+(st===2?' on':'');
 }
-var curUtter=null;
+function paintAll(){
+ SEGS.forEach(function(s,i){
+  var p=$('pg'+i);
+  p.className='page'+(i===CUR?' cur':(i<CUR?' left':''));
+  paintText(i);
+  var st=R[i]||0;
+  var dt=$('dt'+i);
+  dt.className='dot'+(st>=1?' done':'')+(i===CUR?' cur':'');
+ });
+ $('pageno').textContent=String(CUR+1).padStart(2,'0')+' / '+SEGS.length;
+ $('segname').textContent=SEGS[CUR].t;
+ $('pf').style.width=(n1()/SEGS.length*100)+'%';
+ $('prev').disabled=CUR===0;
+ $('next').disabled=CUR===SEGS.length-1;
+ if(n1()>=SEGS.length){$('egg').classList.add('on')}
+}
+function n1(){var n=0;for(var i=0;i<SEGS.length;i++){if((R[i]||0)>=1)n++}return n}
+function setMode(i,j){
+ segMode[i]=j;
+ for(var k=0;k<4;k++){$('md'+i+'_'+k).classList.toggle('on',k===j)}
+ paintText(i);
+ toast(MODES[j]);
+}
+function reveal(i){
+ var tx=$('tx'+i);
+ tx.classList.toggle('reveal');
+ $('rv'+i).textContent=tx.classList.contains('reveal')?'收起':'核对';
+}
+function toggleCN(i,btn){
+ $('pg'+i).classList.toggle('showcn');
+ btn.classList.toggle('on');
+}
 function speak(i){
  var u=new SpeechSynthesisUtterance(SEGS[i].en);
  u.lang='en-US';u.rate=0.9;
- speechSynthesis.cancel();
- speechSynthesis.speak(u);
- toast('Playing: '+SEGS[i].t);
+ speechSynthesis.cancel();speechSynthesis.speak(u);
+ toast('▶ '+SEGS[i].t);
 }
 function playSent(i,j,el){
- var sents_=sents(SEGS[i].en);
- var u=new SpeechSynthesisUtterance(sents_[j]);
+ var ss=sents(SEGS[i].en);
+ var u=new SpeechSynthesisUtterance(ss[j]);
  u.lang='en-US';u.rate=0.82;
  var box=$('sl'+i);
  box.querySelectorAll('.sline').forEach(function(x,k){x.className='sline'+(k===j?' cur':(k<j?' done':''))});
  u.onend=function(){
   setTimeout(function(){
-   if(box.querySelectorAll('.done').length>=sents_.length){toast('整段跟读完成 ✓ 记得点亮');}
-   var next=box.querySelector('.sline.cur');
-   if(next){next.classList.remove('cur');next.classList.add('done');}
-   var n2=box.querySelector('.sline:not(.done):not(.cur)');
-  },600);
+   var cur=box.querySelector('.sline.cur');if(cur){cur.className='sline done'}
+   if(box.querySelectorAll('.done').length>=ss.length)toast('整段跟读完成 ✓');
+  },500);
  };
- speechSynthesis.cancel();
- speechSynthesis.speak(u);
+ speechSynthesis.cancel();speechSynthesis.speak(u);
 }
 function shadow(i,btn){
- var sc=$('sc'+i);
- sc.classList.toggle('shad');
+ $('shd'+i).classList.toggle('on');
  btn.classList.toggle('on');
- btn.textContent=sc.classList.contains('shad')?'收起跟读':'🥋 逐句跟读';
+ toast('点击句子：听→跟读→下一句');
 }
 function mark(i,v){
  var cur=R[i]||0;
  R[i]=(cur===v)?0:v;
- save();render();
- if(R[i]===1)toast('✓ Section '+(i+1)+' 背过');
- else if(R[i]===2)toast('★ Section '+(i+1)+' 流利！');
- else toast('已取消');
+ save();paintAll();
+ toast(R[i]===2?'★ Section '+(i+1)+' 流利！':R[i]===1?'✓ 背过':'已取消');
 }
-function counts(){
- var n1=0,n2=0;
- for(var i=0;i<SEGS.length;i++){var st=R[i]||0;if(st>=1)n1++;if(st===2)n2++;}
- $('c1').textContent=n1;$('c2').textContent=n2;
- $('pf').style.width=(n1/SEGS.length*100)+'%';
- if(n1>=SEGS.length){$('egg').style.display='block'}else{$('egg').style.display='none'}
-}
-render();
+function jump(i){CUR=Math.max(0,Math.min(SEGS.length-1,i));sessionStorage.setItem('sp3_cur',CUR);paintAll()}
+function go(d){jump(CUR+d);toast(SEGS[CUR].t)}
+/* 手势 */
+var sx=0,sy=0;
+stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',function(e){
+ var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+ if(Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.4){go(dx<0?1:-1)}
+},{passive:true});
+stage.addEventListener('click',function(e){
+ if(e.target.classList.contains('hide')){e.target.closest('.text').classList.add('reveal');toast('原文已显示')}
+});
+buildPages();
+paintAll();
 </script>
 </body>
 </html>
